@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Jewel — Happy Sisters' Day</title>
+<style>
+  :root{
+    --bg1:#fff1f2; --bg2:#ffe6e9;
+    --accent:#ff6f91; --soft:#ffdede; --glass: rgba(255,255,255,0.6);
+    --text:#4a2b2b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:1100px;
+    margin:28px auto;
+    padding:24px;
+  }
+
+  .hero{
+    position:relative;
+    padding:28px;
+    border-radius:18px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,230,230,0.6));
+    box-shadow: 0 10px 30px rgba(120,50,70,0.08);
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:2.2rem;
+    margin:0;
+    letter-spacing:0.6px;
+    color:var(--accent);
+    text-shadow: 0 6px 20px rgba(255,111,145,0.12);
+    animation: glow 3s infinite alternate;
+  }
+  .hero p.sub{
+    margin:10px 0 0;
+    color:#6b4a4a;
+    font-size:1rem;
+  }
+  @keyframes glow{
+    from { text-shadow: 0 6px 12px rgba(255,111,145,0.18); transform: translateY(0); }
+    to   { text-shadow: 0 10px 30px rgba(255,111,145,0.28); transform: translateY(-3px);}
+  }
+
+  .lights-wrap{
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+  }
+  .string{
+    width:80%;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    padding-top:20px;
+    border-top:2px dashed rgba(120,80,80,0.08);
+    transform-origin:center top;
+    animation: gentleSwing 6s ease-in-out infinite;
+  }
+  @keyframes gentleSwing{
+    0% { transform: rotate(-1.2deg); }
+    50%{ transform: rotate(1.2deg); }
+    100%{ transform: rotate(-1.2deg); }
+  }
+
+  .bulb{
+    width:18px; height:26px; border-radius:50% 50% 45% 45%;
+    background: radial-gradient(circle at 35% 20%, #fff0, #fff);
+    box-shadow: 0 0 12px rgba(255,240,200,0.9);
+    transform-origin:center;
+    animation: twinkle 1.8s infinite ease-in-out;
+  }
+  .bulb:nth-child(2){ animation-delay:0.2s }
+  .bulb:nth-child(3){ animation-delay:0.4s }
+  .bulb:nth-child(4){ animation-delay:0.6s }
+  @keyframes twinkle{
+    0%{ opacity:0.7; transform:scale(0.95) }
+    50%{ opacity:1; transform:scale(1.08) }
+    100%{ opacity:0.75; transform:scale(0.98) }
+  }
+
+  .clip{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    width:86px;
+  }
+  .clip .peg{
+    width:18px; height:18px; background:#8b5e3c; border-radius:3px;
+    transform:translateY(2px);
+  }
+  .clip .photo{
+    width:86px; height:110px; object-fit:cover;
+    border-radius:8px; border:6px solid #fff;
+    box-shadow: 0 8px 18px rgba(60,40,40,0.12);
+    transform: rotate(var(--deg, -3deg));
+    transition: transform .28s ease, box-shadow .28s;
+  }
+  .clip:hover .photo{
+    transform: rotate(0deg) translateY(-6px) scale(1.04);
+    box-shadow: 0 14px 30px rgba(80,40,60,0.18);
+  }
+
+  .content{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:20px;
+  }
+
+  .diary{
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,250,250,0.6));
+    padding:20px; border-radius:12px; min-height:300px;
+    box-shadow: 0 6px 20px rgba(80,40,60,0.06);
+    position:relative;
+  }
+
+  .memory{
+    font-family: "Patrick Hand", "Comic Sans MS", "Segoe Script", serif;
+    font-size:1.05rem;
+    color:#482626;
+    line-height:1.6;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,250,250,0.9));
+    padding:18px; border-radius:10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    min-height:170px;
+    position:relative;
+  }
+
+  .memory .cursor{ display:inline-block; width:8px; background:#482626; margin-left:4px; animation: blink 1s steps(2) infinite;}
+  @keyframes blink{ 0%{opacity:1}50%{opacity:0}100%{opacity:1} }
+
+  .small-note{ margin-top:12px; font-size:0.95rem; color:#5c3b3b; }
+
+  .quotes-box{
+    margin-top:14px; display:flex; flex-direction:column; gap:10px;
+  }
+  .q{
+    background: rgba(255,255,255,0.85);
+    padding:12px; border-radius:10px; color:#4d2f2f;
+    font-style:italic; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    transform: translateY(8px);
+    opacity:0; animation: fadeUp .7s forwards;
+  }
+  .q:nth-child(1){ animation-delay:0.1s }
+  .q:nth-child(2){ animation-delay:0.3s }
+  .q:nth-child(3){ animation-delay:0.5s }
+
+  @keyframes fadeUp{
+    from { opacity:0; transform:translateY(14px) }
+    to   { opacity:1; transform:translateY(0) }
+  }
+
+  .panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,245,245,0.7));
+    padding:18px; border-radius:12px; min-height:300px;
+    box-shadow: 0 6px 20px rgba(80,40,60,0.06);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+
+  .carousel{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    border-radius:10px;
+    background:#fff;
+  }
+  .slide{
+    display:none;
+    padding:12px;
+    text-align:center;
+  }
+  .slide img{
+    width:100%; height:200px; object-fit:cover; border-radius:8px;
+  }
+  .caption{
+    margin-top:10px; color:var(--accent); font-weight:700;
+  }
+
+  .controls{ margin-top:12px; display:flex; gap:8px; align-items:center; justify-content:center }
+  .btn{
+    border:0; padding:8px 12px; border-radius:10px; background:var(--accent); color:white; cursor:pointer;
+    box-shadow: 0 6px 16px rgba(255,111,145,0.12);
+  }
+  .btn.secondary{ background:transparent; color:var(--accent); border:1px solid rgba(255,111,145,0.18) }
+
+  .final{
+    margin-top:16px; text-align:center; padding:14px;
+    border-radius:10px; background:linear-gradient(90deg,#fff6f6,#fff1f1);
+    box-shadow: 0 10px 20px rgba(80,40,60,0.06);
+    font-weight:700; font-size:1.05rem;
+    position:relative;
+  }
+
+  .sparkles, .floating{
+    position:fixed; pointer-events:none; left:0; top:0; width:100%; height:100%; z-index:40;
+  }
+
+  @media (max-width:980px){
+    .content{ grid-template-columns: 1fr; }
+    .string{ width:92% }
+    .clip .photo{ width:72px; height:92px }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <h1 id="heroTitle">To my Jewel — My Brightest Star ✨</h1>
+      <p class="sub">For Jew — my sister, my friend. A little page of a big heart.</p>
+
+      <div class="lights-wrap" aria-hidden="true">
+        <div class="string" id="lightString">
+          <div class="clip" style="--deg:-6deg">
+            <div class="peg" aria-hidden="true"></div>
+            <img class="photo" src="jew_and_jonu.jpeg" alt="Jewel childhood photo 1">
+          </div>
+
+          <div class="bulb" style="background:linear-gradient(180deg,#fff2b8,#ffd36d);"></div>
+
+          <div class="clip" style="--deg:4deg">
+            <div class="peg" aria-hidden="true"></div>
+            <img class="photo" src="jew_mom_jonu.jpeg" alt="Jewel childhood photo 2">
+          </div>
+
+          <div class="bulb" style="background:linear-gradient(180deg,#ffdbe8,#ff9fc6);"></div>
+
+          <div class="clip" style="--deg:-3deg">
+            <div class="peg" aria-hidden="true"></div>
+            <img class="photo" src="jew_solo.jpeg" alt="Jewel childhood photo 3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <div class="diary" aria-live="polite">
+        <div class="memory" id="memoryArea">
+          <strong style="color:var(--accent)">Our Jodha Akbar Days —</strong>
+          <div id="handwrittenText" style="display:inline"></div><span class="cursor" id="cursorEl"></span>
+          <div class="small-note">A small, bright memory from childhood — simple and perfect.</div>
+        </div>
+
+        <div class="quotes-box">
+          <div class="q">"Some people make the world special just by being in it."</div>
+          <div class="q">"No treasure shines brighter than a friend like you."</div>
+          <div class="q">"With you, every memory is a little masterpiece."</div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Gallery and music controls">
+        <div class="carousel" id="carousel">
+          <div class="slide" data-index="0">
+            <img src="jew_childhood1.jpeg" alt="Jodha Akbar play memory">
+            <div class="caption">We used to pretend to be kings and queens — so cute, so dumb, so perfect.</div>
+          </div>
+          <div class="slide" data-index="1">
+            <img src="jew_childhood2.jpeg" alt="sibling laughter">
+            <div class="caption">That laugh. That mischief. That look that said "we're unstoppable."</div>
+          </div>
+          <div class="slide" data-index="2">
+            <img src="jeson_and_jew.jpeg" alt="forever friends">
+            <div class="caption">Forever friends, forever sisters — Jew, I love you.</div>
+          </div>
+          <div class="slide" data-index="3">
+            <img src="jew_mom2.jpeg" alt="forever friends">
+            <div class="caption">Forever friends, forever sisters — Jew, I love you.</div>
+          </div>
+          <div class="slide" data-index="4">
+            <img src="mama_jewel.jpeg" alt="forever friends">
+            <div class="caption">Forever friends, forever sisters — Jew, I love you.</div>
+          </div>
+          <div class="slide" data-index="5">
+            <img src="jewel.jpeg" alt="forever friends">
+            <div class="caption">Forever friends, forever sisters — Jew, I love you.</div>
+          </div>
+          <div class="slide" data-index="6">
+            <img src="mama_jewel.jpeg" alt="forever friends">
+            <div class="caption">Forever friends, forever sisters — Jew, I love you.</div>
+          </div>
+        </div>
+
+        <div class="controls" role="group" aria-label="carousel controls">
+          <button class="btn" id="prevBtn" aria-label="previous">◀</button>
+          <button class="btn" id="nextBtn" aria-label="next">▶</button>
+          <button class="btn secondary" id="muteBtn" aria-pressed="false">Pause Music</button>
+        </div>
+
+        <div class="final" id="finalMsg">
+          You’re my Jewel. Always will be. 💖
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="sparkles" id="sparklesLayer"></div>
+  <div class="floating" id="floatingLayer"></div>
+
+  <audio id="bgMusic" loop>
+    <source src="BIRDS%20OF%20A%20FEATHER.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+/* ------------------ Helpful notes ------------------
+ - Replace photo1.jpg, photo2.jpg, photo3.jpg with your actual images.
+ - Replace or remove the audio source if desired (browsers may block autoplay).
+ - Save as index.html and open locally. If audio doesn't autoplay, press "Pause Music" (it toggles).
+----------------------------------------------------*/
+
+/* Typewriter / handwriting reveal for the personal memory */
+const memory = ` "I still remember when we used to play Jodha Akbar — you would be the queen, I'd be the king,
+and we'd act out our tiny royal dramas with the cutest, silliest seriousness.
+How cutely dumb we were. That one memory is small, but it is everything to me." — always, your sibling.`;
+const writerEl = document.getElementById('handwrittenText');
+const cursor = document.getElementById('cursorEl');
+let pos=0;
+function typeWrite(){
+  if(pos < memory.length){
+    writerEl.textContent += memory[pos++];
+    // small random delay for "handwritten" feel
+    const delay = 18 + Math.random()*35;
+    setTimeout(typeWrite, delay);
+  } else {
+    cursor.style.display='none';
+  }
+}
+setTimeout(typeWrite, 700);
+
+/* simple carousel */
+const slides = Array.from(document.querySelectorAll('.slide'));
+let idx = 0;
+function show(i){
+  slides.forEach(s=>s.style.display='none');
+  slides[i].style.display='block';
+}
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  idx = (idx-1+slides.length)%slides.length;
+  show(idx);
+});
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  idx = (idx+1)%slides.length;
+  show(idx);
+});
+show(idx);
+// auto-advance
+let autoplay = setInterval(()=>{ idx=(idx+1)%slides.length; show(idx); }, 5000);
+
+/* audio toggle */
+const bgMusic = document.getElementById('bgMusic');
+const muteBtn = document.getElementById('muteBtn');
+// try to play, but browsers may block until interaction
+bgMusic.volume = 0.22;
+bgMusic.play().catch(()=>{/* autoplay blocked; wait for user click */});
+muteBtn.addEventListener('click', () => {
+  if(bgMusic.paused){ bgMusic.play(); muteBtn.textContent='Pause Music'; muteBtn.setAttribute('aria-pressed','false'); }
+  else { bgMusic.pause(); muteBtn.textContent='Play Music'; muteBtn.setAttribute('aria-pressed','true'); }
+});
+
+/* sparkles and floating hearts generator (gentle) */
+const sparklesLayer = document.getElementById('sparklesLayer');
+const floatingLayer = document.getElementById('floatingLayer');
+
+function makeSparkle(){
+  const el = document.createElement('div');
+  const size = 6 + Math.random()*10;
+  el.style.position='absolute';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.top  = Math.random()*60 + 'vh';
+  el.style.width = size+'px'; el.style.height = size+'px';
+  el.style.background = 'radial-gradient(circle, #fff6, #ffd0, rgba(0,0,0,0))';
+  el.style.borderRadius='50%';
+  el.style.opacity = 0.9;
+  el.style.transform = `scale(${0.6+Math.random()*1.6})`;
+  el.style.filter = 'blur(4px)';
+  el.style.pointerEvents='none';
+  sparklesLayer.appendChild(el);
+  setTimeout(()=> el.style.opacity='0', 800 + Math.random()*800);
+  setTimeout(()=> el.remove(), 1800 + Math.random()*1200);
+}
+setInterval(makeSparkle, 350);
+
+/* floating hearts */
+function makeHeart(){
+  const el = document.createElement('div');
+  el.textContent = ['💗','💖','💞'][Math.floor(Math.random()*3)];
+  el.style.position='absolute';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.top = '100vh';
+  el.style.fontSize = (12 + Math.random()*22) + 'px';
+  el.style.opacity = 0.95;
+  el.style.pointerEvents='none';
+  floatingLayer.appendChild(el);
+  // animate upward
+  const duration = 3600 + Math.random()*2600;
+  el.animate([
+    { transform: `translateY(0) scale(0.9)`, opacity:1 },
+    { transform: `translateY(-120vh) scale(1.5)`, opacity:0 }
+  ], { duration: duration, easing:'linear' });
+  setTimeout(()=> el.remove(), duration+120);
+}
+setInterval(makeHeart, 600);
+
+/* Grand finale confetti & hearts when user clicks final message or when last slide appears */
+function createParticle(type){
+  const p = document.createElement('div');
+  p.style.position='fixed';
+  p.style.left = (20 + Math.random()*60) + 'vw';
+  p.style.top = '-8vh';
+  p.style.zIndex = 2000;
+  p.style.pointerEvents='none';
+  if(type==='heart'){
+    p.textContent = ['💗','💖','💘'][Math.floor(Math.random()*3)];
+    p.style.fontSize = (16 + Math.random()*32) + 'px';
+  } else {
+    p.style.width = (6 + Math.random()*12)+'px';
+    p.style.height = p.style.width;
+    p.style.background = `hsl(${Math.random()*320},75%,60%)`;
+    p.style.borderRadius = '2px';
+    p.style.boxShadow = '0 4px 10px rgba(0,0,0,0.08)';
+  }
+  document.body.appendChild(p);
+  const fall = p.animate([
+    { transform: `translateY(0) rotate(${Math.random()*180}deg)`, opacity:1 },
+    { transform: `translateY(${110 + Math.random()*60}vh) rotate(${Math.random()*720}deg)`, opacity:0.95 }
+  ], { duration: 1800 + Math.random()*1600, easing:'cubic-bezier(.2,.8,.2,1)' });
+  fall.onfinish = ()=> p.remove();
+}
+
+function finaleBurst(){
+  for(let i=0;i<36;i++){
+    setTimeout(()=> createParticle(i%4===0 ? 'heart' : 'confetti'), i*30);
+  }
+  // extra big hearts
+  for(let j=0;j<8;j++){
+    setTimeout(()=> createParticle('heart'), 1000 + j*120);
+  }
+}
+
+// trigger when final message is clicked
+document.getElementById('finalMsg').addEventListener('click', ()=>{
+  finaleBurst();
+  // a little pulse
+  const el = document.getElementById('finalMsg');
+  el.animate([{ transform:'scale(1)' }, { transform:'scale(1.06)' }, { transform:'scale(1)' }], { duration: 600, easing: 'ease-out' });
+});
+
+/* also trigger finale when last slide is shown (automatically) */
+const origShow = ShowIfNeeded = function(i){
+  // already using show() above for slides; augment to check final
+  if(i === slides.length - 1){
+    setTimeout(()=> finaleBurst(), 300);
+  }
+};
+// We will hook into the periodic change: override next button to check final
+const originalNext = document.getElementById('nextBtn');
+originalNext.addEventListener('click', ()=>{
+  if(idx === slides.length - 1){
+    // if next brings to final, burst
+    setTimeout(()=> finaleBurst(), 250);
+  }
+});
+
+/* small accessibility: stop auto-advance while hovering carousel */
+const carouselEl = document.getElementById('carousel');
+carouselEl.addEventListener('mouseenter', ()=> clearInterval(autoplay));
+carouselEl.addEventListener('mouseleave', ()=> { clearInterval(autoplay); autoplay = setInterval(()=>{ idx=(idx+1)%slides.length; show(idx); }, 5000); });
+</script>
+</body>
+</html>
